@@ -1,0 +1,44 @@
+.screenplay-card {
+  border: 1px solid #ccc;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.screenplay-title {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.screenplay-logline {
+  font-style: italic;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.screenplay-actions {
+  display: flex;
+  justify-content: flex-start; /* Align buttons to the left */
+  gap: 10px; /* This adds space between buttons */
+  flex-wrap: wrap; /* Allows buttons to wrap if space is tight */
+  margin-top: 10px;
+}
+
+.screenplay-actions button {
+  background: none;
+  border: 2px solid #3498db;
+  color: #3498db;
+  padding: 6px 14px;
+  cursor: pointer;
+  border-radius: 50px;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+
+.screenplay-actions button:hover {
+  background: #3498db;
+  color: white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,30 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres_con
+    restart: always
+    environment:
+      POSTGRES_DB: screenplay_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: run
+    ports:
+      - "5432:5432"
+    volumes:
+      - C:\postgres_container_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: app_img
+    restart: always
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_con:5432/screenplay_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: run
+    ports:
+      - "9090:9090"
+
+volumes:
+  postgres_data:

@@ -1,0 +1,281 @@
+/* ScreenplayEditor.css */
+:root {
+  --primary-color: #6366f1;
+  --primary-hover: #4f46e5;
+  --dark-bg: #1f2937;
+  --darker-bg: #111827;
+  --light-text: #f3f4f6;
+  --light-gray: #9ca3af;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --transition: all 0.3s ease;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f9fafb;
+  color: #1f2937;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+
+.editor-container {
+  max-width: 1024px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+.editor-container h1 {
+  color: var(--dark-bg);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.title-input, .logline-input {
+  width: 100%;
+  padding: 0.50rem 1rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.title-input:focus, .logline-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.logline-input {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background-color: #f3f4f6;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  border: 1px solid #e5e7eb;
+  border-bottom: none;
+}
+
+.editor-toolbar button {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background-color: white;
+  color: var(--dark-bg);
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.editor-toolbar button:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* Format buttons (B, I, U) */
+.editor-toolbar button:nth-child(-n+3) {
+  font-weight: 700;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.editor-content {
+  border: 1px solid #e5e7eb;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  padding: 1rem;
+  min-height: 400px;
+  margin-bottom: 1.5rem;
+  background-color: white;
+}
+
+/* Screenplay specific styles */
+.scene-heading {
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.character-name {
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 1rem 0 0;
+}
+
+.dialogue {
+  margin: 0.25rem 0 1rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.action {
+  margin: 0.75rem 0;
+}
+
+.transition {
+  text-align: right;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin: 1rem 0;
+}
+
+/* Blockquote styling for dialogue */
+blockquote {
+  margin: 0 2rem;
+  padding: 0;
+  border-left: none;
+}
+
+/* Modern Dropdown styling */
+.dropdown-container {
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.dropdown-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--dark-bg);
+}
+
+/* Styling the select dropdown */
+select.dropdown {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--border-radius);
+  background-color: white;
+  color: var(--dark-bg);
+  font-size: 1rem;
+  cursor: pointer;
+  appearance: none; /* Remove default styling */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  transition: all 0.3s ease;
+  /* Custom dropdown arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1em;
+}
+
+select.dropdown:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 4px rgba(99, 102, 241, 0.1);
+  transform: translateY(-1px);
+}
+
+select.dropdown:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Style for dropdown options */
+select.dropdown option {
+  padding: 8px;
+  background-color: white;
+  color: var(--dark-bg);
+}
+
+/* Animation for dropdown opening */
+@keyframes dropdown-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+select.dropdown:focus option {
+  animation: dropdown-appear 0.3s ease;
+}
+
+.save-button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  margin-right: 1rem;
+  margin-top: 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.save-button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(99, 102, 241, 0.2);
+}
+
+/* Responsive styling */
+@media (max-width: 768px) {
+  .editor-container {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  
+  .editor-toolbar {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0.5rem;
+  }
+  
+  .editor-toolbar button {
+    flex: 0 0 auto;
+  }
+  
+  select.dropdown {
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+  }
+}
+
+
+.ProseMirror p.is-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #aaa;
+  float: left;
+  height: 0;
+  pointer-events: none;
+  font-style: italic;
+}
+
+.scene-heading {
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 20px 0 10px;
+}
+
+.transition {
+  text-align: right;
+  font-style: italic;
+  margin: 10px 0;
+}
+

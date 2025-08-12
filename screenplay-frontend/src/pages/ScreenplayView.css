@@ -1,0 +1,250 @@
+/* Center the screenplay and give it a clean format */
+.screenplay-container {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-family: "Courier New", Courier, monospace; /* Standard screenplay font */
+}
+
+/* Title of the screenplay */
+.screenplay-container h1 {
+  font-size: 28px;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Logline (Brief description) */
+.logline {
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Main screenplay content */
+.screenplay-content {
+  font-size: 16px;
+  line-height: 1.8;
+  white-space: pre-line;
+  padding: 20px;
+  background: #ffffff; /* Changed to white for better PDF contrast */
+  border-radius: 5px;
+  color: #000; /* Ensure black text */
+}
+
+/* Make scene headings bold */
+.screenplay-content h2 {
+  font-size: 18px;
+  text-transform: uppercase;
+  font-weight: bold;
+  text-align: center;
+  margin: 20px 0 10px;
+}
+
+/* Dialogue styling */
+.screenplay-content p {
+  margin: 10px 0;
+}
+
+/* Centered character names */
+.screenplay-content .character {
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Remove fade animation to avoid opacity issues in PDF */
+@keyframes fadeIn {
+  from { opacity: 1; transform: translateY(0); } /* Start with full opacity */
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.screenplay-container {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Enhanced print styles */
+@media print {
+  #printable-screenplay,
+  #printable-screenplay * {
+    color: #000 !important;
+    background: #ffffff !important;
+    font-family: 'Courier New', monospace !important;
+    font-size: 12pt !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    opacity: 1 !important; /* Ensure no fade */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .screenplay-content {
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  
+}
+
+.Pdf-button {
+  background: linear-gradient(to right, #3498db, #2980b9);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.1em;
+  cursor: pointer;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  margin: 20px auto;
+}
+
+.Pdf-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  padding: 12px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: 0.3s ease;
+  z-index: 999;
+}
+
+.Pdf-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.comment-section {
+  margin: 40px auto;
+  padding-top: 10px;
+  width: 90%;
+  max-width: 900px;
+  border-top: 0.5px solid #c0c0c0; /* Light thin line */
+}
+
+.comment-list {
+  margin-bottom: 20px;
+}
+
+.comment-item {
+  background: #f8f9fa;
+  padding: 8px 12px;
+  border-left: 3px solid #007bff;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #333;
+  width: 100%;
+}
+
+.comment-input textarea {
+  width: 100%;
+  padding: 15px;
+  font-size: 13px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+
+.comment-input button {
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+.like-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+.like-wrapper {
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  position: relative;
+  background-image: url('https://cdn-icons-png.flaticon.com/512/833/833472.png');
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.2s;
+}
+
+.heart-container {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.heart-icon {
+  width: 40px;
+  height: 40px;
+  background: url("https://cdn-icons-png.flaticon.com/512/833/833472.png") no-repeat center;
+  background-size: contain;
+  transition: transform 0.3s ease;
+}
+
+.heart-icon.liked {
+  transform: scale(1.2);
+}
+
+
+.heart-burst {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  background: url("https://cdn-icons-png.flaticon.com/512/833/833472.png") no-repeat center;
+  background-size: contain;
+  opacity: 0;
+  transform: scale(1);
+}
+
+.heart-container.burst .heart-burst {
+  animation: burst 0.5s ease-out;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+.like-count {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+
+/* Remove duplicate screenplay-content block and merge properties */
